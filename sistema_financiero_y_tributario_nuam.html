@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUAM · Sistema Financiero y Tributario Regional (CL · CO · PE)</title>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        nuam: {
+                            navy: '#0A1628',
+                            navyLight: '#0F1F38',
+                            navyHover: '#172B4D',
+                            coral: '#FF4D2D',
+                            coralDark: '#E63E1F',
+                            bg: '#F4F6F9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos base y scrollbar limpio */
+        body {
+            background-color: #F4F6F9;
+            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nuam-coral selection:text-white">
+
+    <!-- Contenedor Global de Notificaciones Toast (Verde, Amarillo, Rojo) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-3 max-w-md w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Modal Genérico para Detalles / Confirmaciones -->
+    <div id="modal-overlay" class="fixed inset-0 bg-nuam-navy/70 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in border border-slate-200">
+            <!-- Contenido inyectado dinámicamente -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 1: INICIO DE SESIÓN SEGURO (LOGIN + RBAC)                    -->
+    <!-- ===================================================================== -->
+    <div id="login-screen" class="min-h-screen flex flex-col lg:flex-row bg-nuam-navy">
+        <!-- Panel Izquierdo: Identidad NUAM -->
+        <div class="lg:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-between text-white relative overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-nuam-coral/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-11 h-11 rounded-xl bg-nuam-coral flex items-center justify-center font-extrabold text-xl tracking-tight shadow-lg shadow-nuam-coral/30">
+                        N
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight">nuam</span>
+                        <span class="block text-[11px] uppercase tracking-widest text-slate-400">Regional Exchange</span>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-slate-200 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Integración Regional · Chile · Colombia · Perú
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5">
+                    Plataforma Financiera y Tributaria de <span class="text-nuam-coral">Alta Precisión</span>
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
+                    Gestión centralizada de calificaciones tributarias con precisión exacta de 8 decimales, validación masiva de archivos, base de datos relacional normalizada y protección activa contra amenazas.
+                </p>
+            </div>
+
+            <div class="relative z-10 mt-10 grid grid-cols-3 gap-4 pt-8 border-t border-white/10">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase tracking-wider">Precisión</p>
+                    <p class="text-lg font-bold font-mono text-white">8 Decimales</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 uppercase tracking-wider">Seguridad</p>
+                    <p class="text-lg font-bold text-emerald-400">TLS + RBAC</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 uppercase tracking-wider">Mercados</p>
+                    <p class="text-lg font-bold text-white">CL · CO · PE</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Formulario de Acceso -->
+        <div class="lg:w-1/2 bg-nuam-bg flex items-center justify-center p-6 sm:p-12 rounded-t-3xl lg:rounded-t-none lg:rounded-l-3xl">
+            <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 p-7 sm:p-9">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-nuam-navy">Iniciar Sesión</h2>
+                        <p class="text-sm text-slate-500 mt-1">Control de acceso validado por rol</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200" title="Conexión cifrada y contraseñas con hash">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        Cifrado
+                    </span>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Correo Corporativo</label>
+                        <input type="email" id="login-email" required placeholder="usuario@nuam.com" value="admin@nuam.com"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••••••" value="Nuam2026!Secure"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none text-sm transition">
+                        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>Hash simulado: <code id="login-hash-preview" class="font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">sha256:9f86d0...</code></span>
+                            <span class="text-emerald-600 font-medium">Cuenta activa</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-nuam-coral hover:bg-nuam-coralDark text-white font-semibold text-sm shadow-lg shadow-nuam-coral/25 transition transform active:scale-[0.99]">
+                        Ingresar al Sistema
+                    </button>
+                </form>
+
+                <!-- Accesos Rápidos por Rol (RBAC) -->
+                <div class="mt-7 pt-6 border-t border-slate-200">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3 text-center">
+                        Acceso Rápido de Demostración (Roles RBAC)
+                    </p>
+                    <div class="space-y-2.5">
+                        <button type="button" onclick="quickLogin('admin')" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-nuam-coral hover:bg-orange-50/40 transition text-left group">
+                            <div>
+                                <p class="text-sm font-semibold text-nuam-navy group-hover:text-nuam-coral transition">Administrador NUAM</p>
+                                <p class="text-xs text-slate-500">Acceso total · Catálogos SQL · Monitor Seguridad</p>
+                            </div>
+                            <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-md bg-nuam-navy text-white">ADMIN</span>
+                        </button>
+
+                        <button type="button" onclick="quickLogin('bolsa')" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-nuam-coral hover:bg-orange-50/40 transition text-left group">
+                            <div>
+                                <p class="text-sm font-semibold text-nuam-navy group-hover:text-nuam-coral transition">Operador Bolsa (Sistema Central)</p>
+                                <p class="text-xs text-slate-500">Origen Bolsa Central · Catálogos solo lectura</p>
+                            </div>
+                            <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-md bg-blue-600 text-white">BOLSA</span>
+                        </button>
+
+                        <button type="button" onclick="quickLogin('corredora')" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-nuam-coral hover:bg-orange-50/40 transition text-left group">
+                            <div>
+                                <p class="text-sm font-semibold text-nuam-navy group-hover:text-nuam-coral transition">Corredora (Cordillera Demo)</p>
+                                <p class="text-xs text-slate-500">Ajustes propios · Sin acceso a Catálogos/Seguridad</p>
+                            </div>
+                            <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-md bg-amber-600 text-white">CORREDORA</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 2: APLICACIÓN PRINCIPAL (DASHBOARD + MÓDULOS)                -->
+    <!-- ===================================================================== -->
+    <div id="app-shell" class="hidden min-h-screen flex bg-nuam-bg">
+        <!-- Overlay móvil para sidebar -->
+        <div id="mobile-sidebar-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-nuam-navy/60 z-30 hidden lg:hidden"></div>
+
+        <!-- Barra Lateral Fija (Sidebar) -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-nuam-navy text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+            <!-- Logo -->
+            <div class="h-16 px-5 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-nuam-coral flex items-center justify-center font-extrabold text-lg shadow-md shadow-nuam-coral/30">
+                        N
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight leading-none block">nuam</span>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-widest">Tributario</span>
+                    </div>
+                </div>
+                <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Navegación Dinámica según RBAC -->
+            <nav id="sidebar-nav" class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
+                <!-- Inyectado por JS -->
+            </nav>
+
+            <!-- Pie del Sidebar: Estado DB y Restaurar Demo -->
+            <div class="p-4 border-t border-white/10 space-y-3">
+                <div class="bg-nuam-navyLight rounded-xl p-3 border border-white/5">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="text-slate-400">Base de Datos</span>
+                        <span class="flex items-center gap-1 text-emerald-400 font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Activa
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">4 tablas · Persistencia local</p>
+                    <button onclick="confirmRestoreDemo()" class="mt-2.5 w-full py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-slate-200 transition flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        Restaurar datos demo
+                    </button>
+                </div>
+
+                <button onclick="logout()" class="w-full py-2.5 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 hover:text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    Cerrar Sesión / Cambiar Rol
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Barra Superior (Topbar) -->
+            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div>
+                        <h1 id="topbar-title" class="text-base sm:text-lg font-bold text-nuam-navy leading-tight">Control y Seguimiento Diario</h1>
+                        <p id="topbar-subtitle" class="text-xs text-slate-500 hidden sm:block">Resumen consolidado de calificaciones tributarias</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Indicador de Mercados -->
+                    <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-nuam-navy">
+                        <span class="w-2 h-2 rounded-full bg-nuam-coral"></span>
+                        CL · CO · PE
+                    </div>
+
+                    <!-- Indicador de Seguridad -->
+                    <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700" title="Protección SQLi/XSS y Rate Limiting activos">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        Protegido
+                    </div>
+
+                    <!-- Usuario y Rol Activo -->
+                    <div class="flex items-center gap-2.5 pl-2 sm:pl-4 border-l border-slate-200">
+                        <div class="text-right hidden sm:block">
+                            <p id="user-display-name" class="text-xs font-bold text-nuam-navy leading-tight">Usuario</p>
+                            <p id="user-display-role" class="text-[11px] text-nuam-coral font-semibold">Rol</p>
+                        </div>
+                        <div id="user-avatar" class="w-9 h-9 rounded-full bg-nuam-navy text-white flex items-center justify-center font-bold text-sm">
+                            U
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Área de Vistas Dinámicas -->
+            <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+                <!-- Las vistas se renderizan aquí -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE LA APLICACIÓN (JAVASCRIPT)                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. UTILIDADES DE ARITMÉTICA EXACTA A 8 DECIMALES (BigInt)
+           Evita errores de punto flotante IEEE 754 en cálculos tributarios.
+           =================================================================== */
+        const ExactMath = {
+            // Convierte un string decimal (ej: "1000000.50" o "0.6") a BigInt escalado por 10^decimals
+            toScaledBigInt(valueStr, decimals) {
+                const clean = String(valueStr).trim().replace(/,/g, '');
+                if (!/^\d+(\.\d+)?$/.test(clean)) return null;
+                const [intPart, fracPart = ''] = clean.split('.');
+                const paddedFrac = (fracPart + '0'.repeat(decimals)).slice(0, decimals);
+                return BigInt(intPart + paddedFrac);
+            },
+
+            // Formatea un BigInt escalado por 10^decimals a string con separador de miles opcional
+            formatScaled(bigVal, decimals, useThousands = true) {
+                const isNeg = bigVal < 0n;
+                const absVal = isNeg ? -bigVal : bigVal;
+                const str = absVal.toString().padStart(decimals + 1, '0');
+                const intPart = str.slice(0, str.length - decimals);
+                const fracPart = decimals > 0 ? str.slice(str.length - decimals) : '';
+                const formattedInt = useThousands
+                    ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+                    : intPart;
+                const sign = isNeg ? '-' : '';
+                return decimals > 0 ? `${sign}${formattedInt},${fracPart}` : `${sign}${formattedInt}`;
+            },
+
+            // Formatea en estilo estándar SQL/CSV (punto decimal, sin miles)
+            formatStandard(bigVal, decimals) {
+                const isNeg = bigVal < 0n;
+                const absVal = isNeg ? -bigVal : bigVal;
+                const str = absVal.toString().padStart(decimals + 1, '0');
+                const intPart = str.slice(0, str.length - decimals);
+                const fracPart = decimals > 0 ? str.slice(str.length - decimals) : '';
+                return (isNeg ? '-' : '') + (decimals > 0 ? `${intPart}.${fracPart}` : intPart);
+            },
+
+            // Calcula monto (2 dec) * factor (8 dec) -> retorna BigInt escalado a 8 decimales (redondeo exacto half-up)
+            calcTaxBase8(montoStr, factorStr) {
+                const m = this.toScaledBigInt(montoStr, 2); // 10^2
+                const f = this.toScaledBigInt(factorStr, 8); // 10^8
+                if (m === null || f === null) return null;
+                // Producto tiene 10^10. Dividimos por 100n (10^2) para quedar en 10^8 con redondeo half-up
+                const prod = m * f;
+                return (prod + 50n) / 100n;
+            },
+
+            // Calcula diferencial: monto * (1 - factor) a 8 decimales
+            calcDiff8(montoStr, factorStr) {
+                const m = this.toScaledBigInt(montoStr, 2);
+                const f = this.toScaledBigInt(factorStr, 8);
+                if (m === null || f === null) return null;
+                const oneMinusF = 100000000n - f;
+                const prod = m * oneMinusF;
+                return (prod + 50n) / 100n;
+            }
+        };
+
+        /* ===================================================================
+           2. BASE DE DATOS RELACIONAL EN MEMORIA + LOCALSTORAGE
+           Esquema exacto del SQL proporcionado.
+           =================================================================== */
+        const DB_KEY = 'nuam_db_v1';
+        const LOGS_KEY = 'nuam_security_logs_v1';
+
+        function getInitialDemoData() {
+            return {
+                corredoras: [
+                    { id_corredora: 1, nombre: 'Cordillera Corredores Demo', ciudad: 'Santiago' },
+                    { id_corredora: 2, nombre: 'Maule Inversiones Demo', ciudad: 'Talca' }
+                ],
+                emisores: [
+                    { id_emisor: 1, nombre: 'Energia del Maule Demo', sector: 'Energia' },
+                    { id_emisor: 2, nombre: 'Fondo Horizonte Demo', sector: 'Inversiones' }
+                ],
+                instrumentos: [
+                    { id_instrumento: 1, id_emisor: 1, codigo: 'ENERGIA-A', tipo: 'Accion' },
+                    { id_instrumento: 2, id_emisor: 2, codigo: 'HORIZONTE-A', tipo: 'Cuota de fondo' }
+                ],
+                calificaciones: [
+                    {
+                        id_calificacion: 1,
+                        id_instrumento: 1,
+                        id_corredora: null,
+                        fecha: '2026-03-15',
+                        monto: '1000000.00',
+                        factor: '0.60000000',
+                        observacion: 'Informacion original de Bolsa'
+                    },
+                    {
+                        id_calificacion: 2,
+                        id_instrumento: 1,
+                        id_corredora: 1,
+                        fecha: '2026-03-15',
+                        monto: '1000000.00',
+                        factor: '0.55000000',
+                        observacion: 'Ajuste realizado por la corredora Cordillera'
+                    },
+                    {
+                        id_calificacion: 3,
+                        id_instrumento: 2,
+                        id_corredora: 2,
+                        fecha: '2026-04-10',
+                        monto: '2000000.00',
+                        factor: '0.70000000',
+                        observacion: 'Calificacion ingresada por Maule Inversiones'
+                    }
+                ]
+            };
+        }
+
+        let db = loadDB();
+        let securityLogs = loadLogs();
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(DB_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.corredoras && parsed.emisores && parsed.instrumentos && parsed.calificaciones) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.error('Error cargando DB:', e);
+            }
+            const initial = getInitialDemoData();
+            saveDB(initial);
+            return initial;
+        }
+
+        function saveDB(data = db) {
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(data));
+            } catch (e) {
+                console.error('Error guardando DB:', e);
+            }
+        }
+
+        function loadLogs() {
+            try {
+                const raw = localStorage.getItem(LOGS_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return [
+                {
+                    id: 1,
+                    timestamp: new Date().toISOString(),
+                    type: 'INFO',
+                    user: 'Sistema',
+                    detail: 'Inicialización de entorno seguro NUAM · Consultas parametrizadas y variables de entorno activas.'
+                }
+            ];
+        }
+
+        function addSecurityLog(type, detail) {
+            const entry = {
+                id: securityLogs.length ? securityLogs[0].id + 1 : 1,
+                timestamp: new Date().toISOString(),
+                type, // 'INFO' | 'SUCCESS' | 'WARNING' | 'CRITICAL'
+                user: currentUser ? `${currentUser.name} (${currentUser.roleLabel})` : 'Anónimo',
+                detail
+            };
+            securityLogs.unshift(entry);
+            if (securityLogs.length > 100) securityLogs.pop();
+            try {
+                localStorage.setItem(LOGS_KEY, JSON.stringify(securityLogs));
+            } catch (e) {}
+        }
+
+        // Equivalente exacto de la consulta SQL SELECT con JOIN y COALESCE
+        function queryCalificacionesJoined() {
+            return db.calificaciones.map(c => {
+                const inst = db.instrumentos.find(i => i.id_instrumento === c.id_instrumento);
+                const emisor = inst ? db.emisores.find(e => e.id_emisor === inst.id_emisor) : null;
+                const corr = c.id_corredora !== null
+                    ? db.corredoras.find(co => co.id_corredora === c.id_corredora)
+                    : null;
+                return {
+                    ...c,
+                    emisor: emisor ? emisor.nombre : 'Desconocido',
+                    sector: emisor ? emisor.sector : '-',
+                    instrumento: inst ? inst.codigo : 'N/A',
+                    tipo_instrumento: inst ? inst.tipo : '-',
+                    origen: corr ? corr.nombre : 'Bolsa - sistema central',
+                    es_bolsa: c.id_corredora === null
+                };
+            }).sort((a, b) => a.id_calificacion - b.id_calificacion);
+        }
+
+        /* ===================================================================
+           3. SEGURIDAD: SANITIZACIÓN SQLi / XSS Y RATE LIMITING
+           =================================================================== */
+        const SecurityGuard = {
+            maliciousPatterns: [
+                /('|"|;)\s*(OR|AND)\s+[\d\w]+\s*=\s*[\d\w]+/i,
+                /\b(DROP\s+TABLE|DELETE\s+FROM|UNION\s+SELECT|INSERT\s+INTO|UPDATE\s+\w+\s+SET)\b/i,
+                /--\s*$/,
+                /<\s*script\b[^>]*>/i,
+                /javascript\s*:/i,
+                /on(error|load|click|mouseover)\s*=/i
+            ],
+            actionTimestamps: [],
+
+            // Verifica si un texto contiene patrones de inyección SQL o XSS
+            detectThreat(input) {
+                if (typeof input !== 'string') return null;
+                for (const regex of this.maliciousPatterns) {
+                    if (regex.test(input)) {
+                        return regex.toString();
+                    }
+                }
+                return null;
+            },
+
+            // Escapa HTML para prevenir XSS al renderizar
+            escapeHTML(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            },
+
+            // Valida un objeto de campos; si detecta amenaza bloquea y registra
+            validateInputs(fieldsObj, contextName) {
+                for (const [key, val] of Object.entries(fieldsObj)) {
+                    const threat = this.detectThreat(String(val ?? ''));
+                    if (threat) {
+                        const msg = `Bloqueo de seguridad en ${contextName} (campo "${key}"): patrón malicioso SQLi/XSS detectado.`;
+                        addSecurityLog('CRITICAL', `${msg} Valor bloqueado: "${String(val).slice(0, 40)}"`);
+                        showToast('error', 'Alerta de Seguridad', msg);
+                        return false;
+                    }
+                }
+                return true;
+            },
+
+            // Rate Limiting: máximo 5 envíos en 10 segundos
+            checkRateLimit(actionName) {
+                const now = Date.now();
+                this.actionTimestamps = this.actionTimestamps.filter(t => now - t < 10000);
+                if (this.actionTimestamps.length >= 5) {
+                    const msg = `Límite de solicitudes excedido en "${actionName}". Espere unos segundos para evitar saturación del servidor.`;
+                    addSecurityLog('WARNING', `Rate Limiting activado (${this.actionTimestamps.length} req/10s) en ${actionName}.`);
+                    showToast('warning', 'Límite de Solicitudes (Rate Limit)', msg);
+                    return false;
+                }
+                this.actionTimestamps.push(now);
+                return true;
+            }
+        };
+
+        /* ===================================================================
+           4. SISTEMA DE NOTIFICACIONES TOAST (VERDE, AMARILLO, ROJO)
+           =================================================================== */
+        function showToast(type, title, message) {
+            const container = document.getElementById('toast-container');
+            const styles = {
+                success: {
+                    bg: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+                    iconBg: 'bg-emerald-500 text-white',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'
+                },
+                warning: {
+                    bg: 'bg-amber-50 border-amber-300 text-amber-900',
+                    iconBg: 'bg-amber-500 text-white',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>'
+                },
+                error: {
+                    bg: 'bg-red-50 border-red-300 text-red-900',
+                    iconBg: 'bg-red-600 text-white',
+                    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>'
+                }
+            };
+            const s = styles[type] || styles.success;
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto toast-enter flex items-start gap-3 p-4 rounded-xl border shadow-lg ${s.bg}`;
+            toast.innerHTML = `
+                <div class="w-7 h-7 rounded-lg ${s.iconBg} flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">${s.icon}</svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold">${SecurityGuard.escapeHTML(title)}</p>
+                    <p class="text-xs opacity-90 mt-0.5 leading-relaxed">${SecurityGuard.escapeHTML(message)}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100 p-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4800);
+        }
+
+        /* ===================================================================
+           5. GESTIÓN DE SESIÓN Y ROLES (RBAC)
+           =================================================================== */
+        const ROLES = {
+            admin: {
+                id: 'admin',
+                name: 'Vicente Pérez',
+                email: 'admin@nuam.com',
+                roleLabel: 'Administrador NUAM',
+                avatar: 'VP',
+                corredoraId: null,
+                permissions: ['dashboard', 'calculadora', 'carga_masiva', 'catalogos', 'seguridad'],
+                canEditCatalogs: true
+            },
+            bolsa: {
+                id: 'bolsa',
+                name: 'Operador Central',
+                email: 'operador@bolsa.nuam.com',
+                roleLabel: 'Operador Bolsa (Central)',
+                avatar: 'OB',
+                corredoraId: null,
+                forceBolsaOrigin: true,
+                permissions: ['dashboard', 'calculadora', 'carga_masiva', 'catalogos'],
+                canEditCatalogs: false
+            },
+            corredora: {
+                id: 'corredora',
+                name: 'Jorge Pérez',
+                email: 'operaciones@cordillera.cl',
+                roleLabel: 'Cordillera Corredores Demo',
+                avatar: 'CC',
+                corredoraId: 1,
+                permissions: ['dashboard', 'calculadora', 'carga_masiva'],
+                canEditCatalogs: false
+            }
+        };
+
+        let currentUser = null;
+        let currentView = 'dashboard';
+
+        // Estado de filtros del dashboard
+        let dashboardFilters = {
+            search: '',
+            origen: 'ALL',
+            dateFrom: '',
+            dateTo: ''
+        };
+
+        // Estado temporal de Carga Masiva
+        let bulkRows = [];
+
+        // Actualizar hash visual en login
+        document.getElementById('login-password').addEventListener('input', (e) => {
+            const val = e.target.value || '';
+            let hash = 0;
+            for (let i = 0; i < val.length; i++) {
+                hash = ((hash << 5) - hash) + val.charCodeAt(i);
+                hash |= 0;
+            }
+            const hex = Math.abs(hash).toString(16).padStart(8, '0');
+            document.getElementById('login-hash-preview').textContent = `sha256:${hex}e4a...`;
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-password').value;
+            if (!SecurityGuard.validateInputs({ email, pass }, 'Inicio de Sesión')) return;
+            if (!SecurityGuard.checkRateLimit('Inicio de Sesión')) return;
+
+            if (email.includes('bolsa')) quickLogin('bolsa');
+            else if (email.includes('cordillera') || email.includes('corredora')) quickLogin('corredora');
+            else quickLogin('admin');
+        });
+
+        function quickLogin(roleKey) {
+            currentUser = ROLES[roleKey];
+            addSecurityLog('SUCCESS', `Inicio de sesión exitoso como ${currentUser.roleLabel} (${currentUser.email}).`);
+
+            // Resetear filtros de dashboard según rol
+            dashboardFilters = {
+                search: '',
+                origen: currentUser.corredoraId ? String(currentUser.corredoraId) : 'ALL',
+                dateFrom: '',
+                dateTo: ''
+            };
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+
+            document.getElementById('user-display-name').textContent = currentUser.name;
+            document.getElementById('user-display-role').textContent = currentUser.roleLabel;
+            document.getElementById('user-avatar').textContent = currentUser.avatar;
+
+            renderSidebar();
+            navigateTo('dashboard');
+            showToast('success', 'Sesión Iniciada', `Bienvenido, ${currentUser.name} (${currentUser.roleLabel}).`);
+        }
+
+        function logout() {
+            addSecurityLog('INFO', `Cierre de sesión de ${currentUser?.roleLabel || 'usuario'}.`);
+            currentUser = null;
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            toggleMobileSidebar(false);
+            showToast('success', 'Sesión Cerrada', 'Has salido de forma segura del sistema NUAM.');
+        }
+
+        function toggleMobileSidebar(show) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-sidebar-overlay');
+            if (show) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        /* ===================================================================
+           6. NAVEGACIÓN LATERAL (SIDEBAR)
+           =================================================================== */
+        const NAV_ITEMS = [
+            {
+                id: 'dashboard',
+                label: 'Seguimiento Diario',
+                subtitle: 'Resumen consolidado de calificaciones tributarias',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>'
+            },
+            {
+                id: 'calculadora',
+                label: 'Calculadora 8 Dec.',
+                subtitle: 'Cálculo exacto de impuestos y registro de calificaciones',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>'
+            },
+            {
+                id: 'carga_masiva',
+                label: 'Carga Masiva CSV',
+                subtitle: 'Validación previa fila por fila e importación segura',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>'
+            },
+            {
+                id: 'catalogos',
+                label: 'Catálogos y SQL',
+                subtitle: 'Tablas normalizadas: Emisores, Instrumentos y Corredoras',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>'
+            },
+            {
+                id: 'seguridad',
+                label: 'Monitor Seguridad',
+                subtitle: 'Bitácora en vivo, prevención SQLi/XSS y Rate Limiting',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>'
+            }
+        ];
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            const allowed = NAV_ITEMS.filter(item => currentUser.permissions.includes(item.id));
+            nav.innerHTML = allowed.map(item => {
+                const active = currentView === item.id;
+                return `
+                    <button onclick="navigateTo('${item.id}')"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                            active
+                                ? 'bg-nuam-coral text-white shadow-md shadow-nuam-coral/25'
+                                : 'text-slate-300 hover:bg-nuam-navyHover hover:text-white'
+                        }">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">${item.icon}</svg>
+                        <span>${item.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(viewId) {
+            if (!currentUser.permissions.includes(viewId)) {
+                showToast('error', 'Acceso Denegado', 'Tu rol actual no tiene permisos para acceder a este módulo.');
+                return;
+            }
+            currentView = viewId;
+            toggleMobileSidebar(false);
+            renderSidebar();
+
+            const meta = NAV_ITEMS.find(i => i.id === viewId);
+            document.getElementById('topbar-title').textContent = meta.label;
+            document.getElementById('topbar-subtitle').textContent = meta.subtitle;
+
+            const container = document.getElementById('main-content');
+            container.innerHTML = '';
+
+            if (viewId === 'dashboard') renderDashboard(container);
+            else if (viewId === 'calculadora') renderCalculadora(container);
+            else if (viewId === 'carga_masiva') renderCargaMasiva(container);
+            else if (viewId === 'catalogos') renderCatalogos(container);
+            else if (viewId === 'seguridad') renderSeguridad(container);
+        }
+
+        /* ===================================================================
+           7. MÓDULO 2: DASHBOARD PRINCIPAL (CONTROL Y SEGUIMIENTO DIARIO)
+           =================================================================== */
+        function getFilteredCalificaciones() {
+            const rows = queryCalificacionesJoined();
+            return rows.filter(r => {
+                if (dashboardFilters.origen === 'BOLSA' && !r.es_bolsa) return false;
+                if (dashboardFilters.origen !== 'ALL' && dashboardFilters.origen !== 'BOLSA') {
+                    if (String(r.id_corredora) !== dashboardFilters.origen) return false;
+                }
+                if (dashboardFilters.dateFrom && r.fecha < dashboardFilters.dateFrom) return false;
+                if (dashboardFilters.dateTo && r.fecha > dashboardFilters.dateTo) return false;
+                if (dashboardFilters.search) {
+                    const q = dashboardFilters.search.toLowerCase();
+                    const hay = `${r.emisor} ${r.instrumento} ${r.origen} ${r.observacion || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderDashboard(container) {
+            const filtered = getFilteredCalificaciones();
+
+            // KPIs con aritmética exacta BigInt
+            let totalMonto2 = 0n;
+            let totalTax8 = 0n;
+            let countBolsa = 0;
+            let countCorredora = 0;
+
+            filtered.forEach(r => {
+                totalMonto2 += ExactMath.toScaledBigInt(r.monto, 2) || 0n;
+                totalTax8 += ExactMath.calcTaxBase8(r.monto, r.factor) || 0n;
+                if (r.es_bolsa) countBolsa++;
+                else countCorredora++;
+            });
+
+            const corredoraOptions = db.corredoras.map(co =>
+                `<option value="${co.id_corredora}" ${dashboardFilters.origen === String(co.id_corredora) ? 'selected' : ''}>${SecurityGuard.escapeHTML(co.nombre)}</option>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <!-- Tarjetas KPI -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Calificaciones</span>
+                                <span class="w-9 h-9 rounded-xl bg-nuam-navy/10 text-nuam-navy flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                </span>
+                            </div>
+                            <p class="text-3xl font-extrabold text-nuam-navy mt-3">${filtered.length}</p>
+                            <p class="text-xs text-slate-500 mt-1">Registros en vista actual</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monto Total Operado</span>
+                                <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                            </div>
+                            <p class="text-2xl font-extrabold font-mono text-nuam-navy mt-3 truncate" title="$${ExactMath.formatScaled(totalMonto2, 2)}">$${ExactMath.formatScaled(totalMonto2, 2)}</p>
+                            <p class="text-xs text-slate-500 mt-1">Suma exacta NUMERIC(14,2)</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Base Tributaria (8 Dec.)</span>
+                                <span class="w-9 h-9 rounded-xl bg-nuam-coral/10 text-nuam-coral flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                </span>
+                            </div>
+                            <p class="text-lg font-extrabold font-mono text-nuam-coral mt-3 truncate" title="$${ExactMath.formatScaled(totalTax8, 8)}">$${ExactMath.formatScaled(totalTax8, 8)}</p>
+                            <p class="text-xs text-slate-500 mt-1">Cálculo BigInt sin error de redondeo</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Bolsa vs. Corredoras</span>
+                                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                </span>
+                            </div>
+                            <div class="flex items-baseline gap-3 mt-3">
+                                <span class="text-2xl font-extrabold text-nuam-navy">${countBolsa}</span>
+                                <span class="text-xs font-medium text-slate-400">Bolsa</span>
+                                <span class="text-slate-300">/</span>
+                                <span class="text-2xl font-extrabold text-amber-600">${countCorredora}</span>
+                                <span class="text-xs font-medium text-slate-400">Corredoras</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">COALESCE(corredora, 'Bolsa')</p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Filtros y Acciones -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Buscar (Emisor, Código, Observación)</label>
+                                <input type="text" id="filter-search" value="${SecurityGuard.escapeHTML(dashboardFilters.search)}"
+                                    placeholder="Ej: ENERGIA-A, Cordillera..."
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none">
+                            </div>
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Origen</label>
+                                <select id="filter-origen" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral outline-none bg-white">
+                                    <option value="ALL" ${dashboardFilters.origen === 'ALL' ? 'selected' : ''}>Todos los orígenes</option>
+                                    <option value="BOLSA" ${dashboardFilters.origen === 'BOLSA' ? 'selected' : ''}>Bolsa - sistema central</option>
+                                    ${corredoraOptions}
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Desde</label>
+                                <input type="date" id="filter-from" value="${dashboardFilters.dateFrom}"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral outline-none">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Hasta</label>
+                                <input type="date" id="filter-to" value="${dashboardFilters.dateTo}"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral outline-none">
+                            </div>
+                            <div class="md:col-span-1 flex gap-2">
+                                <button onclick="exportFilteredCSV()" title="Exportar CSV"
+                                    class="w-full py-2 px-3 rounded-xl bg-nuam-navy hover:bg-nuam-navyHover text-white text-xs font-semibold transition flex items-center justify-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla Unificada (JOIN SQL) -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-nuam-navy">Calificaciones Tributarias Consolidadas</h3>
+                                <p class="text-xs text-slate-500">Vista relacional: <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">calificaciones JOIN instrumentos JOIN emisores LEFT JOIN corredoras</code></p>
+                            </div>
+                            <button onclick="navigateTo('calculadora')" class="px-3.5 py-2 rounded-xl bg-nuam-coral hover:bg-nuam-coralDark text-white text-xs font-semibold transition shadow-sm">
+                                + Nueva Calificación
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <th class="py-3 px-4">ID</th>
+                                        <th class="py-3 px-4">Emisor / Instrumento</th>
+                                        <th class="py-3 px-4">Origen</th>
+                                        <th class="py-3 px-4">Fecha</th>
+                                        <th class="py-3 px-4 text-right">Monto</th>
+                                        <th class="py-3 px-4 text-right">Factor (8 dec.)</th>
+                                        <th class="py-3 px-4 text-right">Base Tributaria</th>
+                                        <th class="py-3 px-4 text-center">Detalle</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    ${filtered.length === 0 ? `
+                                        <tr>
+                                            <td colspan="8" class="py-10 text-center text-slate-400">
+                                                No se encontraron calificaciones con los filtros actuales.
+                                            </td>
+                                        </tr>
+                                    ` : filtered.map(r => {
+                                        const tax8 = ExactMath.calcTaxBase8(r.monto, r.factor);
+                                        const monto2 = ExactMath.toScaledBigInt(r.monto, 2);
+                                        const isOwnCorredora = currentUser.corredoraId && r.id_corredora === currentUser.corredoraId;
+                                        return `
+                                            <tr class="hover:bg-slate-50/80 transition ${isOwnCorredora ? 'bg-orange-50/30' : ''}">
+                                                <td class="py-3.5 px-4 font-mono text-xs text-slate-500">#${r.id_calificacion}</td>
+                                                <td class="py-3.5 px-4">
+                                                    <p class="font-semibold text-nuam-navy">${SecurityGuard.escapeHTML(r.instrumento)}</p>
+                                                    <p class="text-xs text-slate-500">${SecurityGuard.escapeHTML(r.emisor)}</p>
+                                                </td>
+                                                <td class="py-3.5 px-4">
+                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                                        r.es_bolsa
+                                                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                            : 'bg-amber-50 text-amber-800 border border-amber-200'
+                                                    }">
+                                                        ${SecurityGuard.escapeHTML(r.origen)}
+                                                    </span>
+                                                </td>
+                                                <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${SecurityGuard.escapeHTML(r.fecha)}</td>
+                                                <td class="py-3.5 px-4 text-right font-mono text-xs font-medium text-slate-800">$${ExactMath.formatScaled(monto2, 2)}</td>
+                                                <td class="py-3.5 px-4 text-right font-mono text-xs font-semibold text-nuam-navy">${SecurityGuard.escapeHTML(r.factor)}</td>
+                                                <td class="py-3.5 px-4 text-right font-mono text-xs font-bold text-nuam-coral">$${ExactMath.formatScaled(tax8, 8)}</td>
+                                                <td class="py-3.5 px-4 text-center">
+                                                    <button onclick="openCalificacionDetail(${r.id_calificacion})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-nuam-navy hover:text-white text-slate-700 text-xs font-semibold transition">
+                                                        Ver
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Listeners de filtros con validación de seguridad
+            document.getElementById('filter-search').addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (!SecurityGuard.validateInputs({ busqueda: val }, 'Filtro Dashboard')) {
+                    e.target.value = dashboardFilters.search;
+                    return;
+                }
+                dashboardFilters.search = val;
+                renderDashboard(container);
+                const el = document.getElementById('filter-search');
+                el.focus();
+                el.setSelectionRange(val.length, val.length);
+            });
+            document.getElementById('filter-origen').addEventListener('change', (e) => {
+                dashboardFilters.origen = e.target.value;
+                renderDashboard(container);
+            });
+            document.getElementById('filter-from').addEventListener('change', (e) => {
+                dashboardFilters.dateFrom = e.target.value;
+                renderDashboard(container);
+            });
+            document.getElementById('filter-to').addEventListener('change', (e) => {
+                dashboardFilters.dateTo = e.target.value;
+                renderDashboard(container);
+            });
+        }
+
+        function openCalificacionDetail(id) {
+            const all = queryCalificacionesJoined();
+            const r = all.find(x => x.id_calificacion === id);
+            if (!r) return;
+
+            const tax8 = ExactMath.calcTaxBase8(r.monto, r.factor);
+            const diff8 = ExactMath.calcDiff8(r.monto, r.factor);
+            const monto2 = ExactMath.toScaledBigInt(r.monto, 2);
+
+            // Buscar contraparte (Bolsa vs Corredora) para el mismo instrumento y fecha
+            const counterpart = all.find(x =>
+                x.id_calificacion !== r.id_calificacion &&
+                x.id_instrumento === r.id_instrumento &&
+                x.fecha === r.fecha &&
+                x.es_bolsa !== r.es_bolsa
+            );
+
+            let comparisonHTML = '';
+            if (counterpart) {
+                const cpTax8 = ExactMath.calcTaxBase8(counterpart.monto, counterpart.factor);
+                const deltaTax8 = tax8 - cpTax8;
+                const f1 = ExactMath.toScaledBigInt(r.factor, 8);
+                const f2 = ExactMath.toScaledBigInt(counterpart.factor, 8);
+                const deltaFactor = f1 - f2;
+
+                comparisonHTML = `
+                    <div class="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-200">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+                            Comparación Detectada: Bolsa Central vs. Ajuste de Corredora
+                        </h4>
+                        <p class="text-xs text-amber-900 mb-3">
+                            Existe otro registro para <strong>${SecurityGuard.escapeHTML(r.instrumento)}</strong> en la misma fecha (<strong>${r.fecha}</strong>) con origen <strong>${SecurityGuard.escapeHTML(counterpart.origen)}</strong>.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
+                                <span class="text-slate-500 block">Diferencia de Factor (8 dec.)</span>
+                                <span class="font-mono font-bold text-nuam-navy text-sm">${ExactMath.formatStandard(deltaFactor, 8)}</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
+                                <span class="text-slate-500 block">Diferencia Base Tributaria</span>
+                                <span class="font-mono font-bold text-nuam-coral text-sm">$${ExactMath.formatScaled(deltaTax8, 8)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            openModal(`
+                <div class="p-6">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-nuam-coral">Detalle de Calificación #${r.id_calificacion}</span>
+                            <h3 class="text-xl font-bold text-nuam-navy mt-0.5">${SecurityGuard.escapeHTML(r.instrumento)} · ${SecurityGuard.escapeHTML(r.emisor)}</h3>
+                        </div>
+                        <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-5 text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                            <span class="text-xs text-slate-500 block">Origen</span>
+                            <span class="font-semibold text-nuam-navy">${SecurityGuard.escapeHTML(r.origen)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                            <span class="text-xs text-slate-500 block">Fecha / Tipo</span>
+                            <span class="font-semibold text-nuam-navy font-mono">${r.fecha} · ${SecurityGuard.escapeHTML(r.tipo_instrumento)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                            <span class="text-xs text-slate-500 block">Monto Base</span>
+                            <span class="font-mono font-bold text-nuam-navy">$${ExactMath.formatScaled(monto2, 2)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                            <span class="text-xs text-slate-500 block">Factor (8 decimales)</span>
+                            <span class="font-mono font-bold text-nuam-navy">${r.factor}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-nuam-coral/10 border border-nuam-coral/20">
+                            <span class="text-xs text-nuam-coral font-semibold block">Resultado Tributario Exacto</span>
+                            <span class="font-mono font-extrabold text-nuam-coral">$${ExactMath.formatScaled(tax8, 8)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                            <span class="text-xs text-slate-500 block">Diferencial (1 - Factor)</span>
+                            <span class="font-mono font-bold text-slate-700">$${ExactMath.formatScaled(diff8, 8)}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
+                        <span class="text-xs text-slate-500 block mb-1">Observación</span>
+                        <p class="text-sm text-slate-800">${SecurityGuard.escapeHTML(r.observacion || 'Sin observaciones')}</p>
+                    </div>
+
+                    ${comparisonHTML}
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-nuam-navy text-white text-sm font-semibold hover:bg-nuam-navyHover transition">
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function exportFilteredCSV() {
+            const rows = getFilteredCalificaciones();
+            if (!rows.length) {
+                showToast('warning', 'Sin Datos', 'No hay registros en la vista actual para exportar.');
+                return;
+            }
+            const headers = ['id_calificacion', 'emisor', 'instrumento', 'origen', 'fecha', 'monto', 'factor', 'base_tributaria_8dec', 'observacion'];
+            const lines = [headers.join(',')];
+            rows.forEach(r => {
+                const tax8 = ExactMath.formatStandard(ExactMath.calcTaxBase8(r.monto, r.factor), 8);
+                const obs = `"${String(r.observacion || '').replace(/"/g, '""')}"`;
+                lines.push([r.id_calificacion, `"${r.emisor}"`, r.instrumento, `"${r.origen}"`, r.fecha, r.monto, r.factor, tax8, obs].join(','));
+            });
+            downloadFile('nuam_calificaciones_filtradas.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+            showToast('success', 'Exportación Exitosa', `Se exportaron ${rows.length} registros a CSV.`);
+        }
+
+        /* ===================================================================
+           8. MÓDULO 3: CALCULADORA TRIBUTARIA A 8 DECIMALES
+           =================================================================== */
+        function renderCalculadora(container) {
+            const instOptions = db.instrumentos.map(i => {
+                const em = db.emisores.find(e => e.id_emisor === i.id_emisor);
+                return `<option value="${i.id_instrumento}">${SecurityGuard.escapeHTML(i.codigo)} — ${SecurityGuard.escapeHTML(em ? em.nombre : '')} (${SecurityGuard.escapeHTML(i.tipo)})</option>`;
+            }).join('');
+
+            let origenSelectHTML = '';
+            if (currentUser.forceBolsaOrigin) {
+                origenSelectHTML = `
+                    <select id="calc-origen" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-sm text-slate-700 font-medium">
+                        <option value="NULL">Bolsa - sistema central (Asignado por rol)</option>
+                    </select>
+                `;
+            } else if (currentUser.corredoraId) {
+                const co = db.corredoras.find(c => c.id_corredora === currentUser.corredoraId);
+                origenSelectHTML = `
+                    <select id="calc-origen" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-sm text-slate-700 font-medium">
+                        <option value="${co.id_corredora}">${SecurityGuard.escapeHTML(co.nombre)} (Asignado por rol)</option>
+                    </select>
+                `;
+            } else {
+                origenSelectHTML = `
+                    <select id="calc-origen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-nuam-coral outline-none">
+                        <option value="NULL">Bolsa - sistema central</option>
+                        ${db.corredoras.map(co => `<option value="${co.id_corredora}">${SecurityGuard.escapeHTML(co.nombre)} (${SecurityGuard.escapeHTML(co.ciudad)})</option>`).join('')}
+                    </select>
+                `;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 fade-in">
+                    <!-- Formulario de Ingreso -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <h2 class="text-lg font-bold text-nuam-navy mb-1">Registrar Nueva Calificación</h2>
+                        <p class="text-xs text-slate-500 mb-5">Validación estricta de restricciones SQL: <code class="font-mono bg-slate-100 px-1 rounded">monto >= 0</code> y <code class="font-mono bg-slate-100 px-1 rounded">factor BETWEEN 0 AND 1</code></p>
+
+                        <form id="calc-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Instrumento Financiero</label>
+                                <select id="calc-instrumento" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-nuam-coral outline-none">
+                                    ${instOptions}
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Origen de la Calificación</label>
+                                    ${origenSelectHTML}
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha de Operación</label>
+                                    <input type="date" id="calc-fecha" required value="${today}"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monto Base (NUMERIC 14,2)</label>
+                                    <input type="text" id="calc-monto" required value="1500000.00" placeholder="Ej: 1000000.00"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Factor Tributario (0 a 1 · 8 dec.)</label>
+                                    <input type="text" id="calc-factor" required value="0.62500000" placeholder="Ej: 0.55000000"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Observación (máx. 200 caracteres)</label>
+                                <textarea id="calc-obs" rows="3" maxlength="200" placeholder="Detalle del cálculo o ajuste tributario..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-nuam-coral focus:ring-2 focus:ring-nuam-coral/20 outline-none"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex items-center justify-end gap-3">
+                                <button type="button" onclick="navigateTo('dashboard')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                                    Cancelar
+                                </button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-nuam-coral hover:bg-nuam-coralDark text-white text-sm font-semibold shadow-md shadow-nuam-coral/25 transition">
+                                    Guardar Calificación
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Panel de Cálculo Exacto en Tiempo Real -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-nuam-navy text-white rounded-2xl p-6 shadow-lg relative overflow-hidden">
+                            <div class="absolute -right-10 -top-10 w-40 h-40 bg-nuam-coral/20 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="flex items-center justify-between mb-5 relative z-10">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Cálculo Exacto en Vivo</h3>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-mono font-semibold border border-emerald-500/30">
+                                    BigInt · 8 Dec.
+                                </span>
+                            </div>
+
+                            <div class="space-y-4 relative z-10">
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="text-xs text-slate-400 block">Factor Formateado (8 decimales)</span>
+                                    <span id="live-factor" class="text-lg font-mono font-bold text-white">0.62500000</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="text-xs text-slate-400 block">Monto Base</span>
+                                    <span id="live-monto" class="text-lg font-mono font-bold text-white">$1.500.000,00</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-nuam-coral/20 border border-nuam-coral/40">
+                                    <span class="text-xs text-orange-200 font-semibold block">Resultado Tributario Exacto (Monto × Factor)</span>
+                                    <span id="live-tax" class="text-2xl font-mono font-extrabold text-white break-all">$937.500,00000000</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="text-xs text-slate-400 block">Diferencial No Afecto (Monto × (1 - Factor))</span>
+                                    <span id="live-diff" class="text-base font-mono font-bold text-slate-200 break-all">$562.500,00000000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-nuam-navy">Nota Técnica:</strong> Este módulo utiliza aritmética entera escalada (<code class="font-mono text-nuam-coral">BigInt</code>) para eliminar imprecisiones de punto flotante (IEEE 754) exigidas por las bolsas de Chile, Colombia y Perú.
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const updateLiveCalc = () => {
+                const mStr = document.getElementById('calc-monto').value.trim();
+                const fStr = document.getElementById('calc-factor').value.trim();
+                const m2 = ExactMath.toScaledBigInt(mStr, 2);
+                const f8 = ExactMath.toScaledBigInt(fStr, 8);
+
+                if (m2 !== null && f8 !== null && f8 >= 0n && f8 <= 100000000n) {
+                    const tax8 = ExactMath.calcTaxBase8(mStr, fStr);
+                    const diff8 = ExactMath.calcDiff8(mStr, fStr);
+                    document.getElementById('live-factor').textContent = ExactMath.formatStandard(f8, 8);
+                    document.getElementById('live-monto').textContent = '$' + ExactMath.formatScaled(m2, 2);
+                    document.getElementById('live-tax').textContent = '$' + ExactMath.formatScaled(tax8, 8);
+                    document.getElementById('live-diff').textContent = '$' + ExactMath.formatScaled(diff8, 8);
+                } else {
+                    document.getElementById('live-tax').textContent = 'Valor inválido';
+                    document.getElementById('live-diff').textContent = '—';
+                }
+            };
+
+            document.getElementById('calc-monto').addEventListener('input', updateLiveCalc);
+            document.getElementById('calc-factor').addEventListener('input', updateLiveCalc);
+            updateLiveCalc();
+
+            document.getElementById('calc-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!SecurityGuard.checkRateLimit('Registro de Calificación')) return;
+
+                const id_instrumento = parseInt(document.getElementById('calc-instrumento').value, 10);
+                const origenVal = document.getElementById('calc-origen').value;
+                const id_corredora = origenVal === 'NULL' ? null : parseInt(origenVal, 10);
+                const fecha = document.getElementById('calc-fecha').value;
+                const montoRaw = document.getElementById('calc-monto').value.trim();
+                const factorRaw = document.getElementById('calc-factor').value.trim();
+                const observacion = document.getElementById('calc-obs').value.trim();
+
+                if (!SecurityGuard.validateInputs({ montoRaw, factorRaw, observacion }, 'Calculadora Tributaria')) return;
+
+                const m2 = ExactMath.toScaledBigInt(montoRaw, 2);
+                const f8 = ExactMath.toScaledBigInt(factorRaw, 8);
+
+                if (m2 === null || m2 < 0n) {
+                    showToast('error', 'Error de Validación', 'El monto debe ser un número válido mayor o igual a 0.');
+                    return;
+                }
+                if (f8 === null || f8 < 0n || f8 > 100000000n) {
+                    showToast('error', 'Error de Validación', 'El factor debe estar estrictamente entre 0.00000000 y 1.00000000.');
+                    return;
+                }
+
+                const nextId = db.calificaciones.length ? Math.max(...db.calificaciones.map(c => c.id_calificacion)) + 1 : 1;
+                db.calificaciones.push({
+                    id_calificacion: nextId,
+                    id_instrumento,
+                    id_corredora,
+                    fecha,
+                    monto: ExactMath.formatStandard(m2, 2),
+                    factor: ExactMath.formatStandard(f8, 8),
+                    observacion: observacion || 'Registro manual'
+                });
+                saveDB();
+                addSecurityLog('SUCCESS', `Nueva calificación #${nextId} registrada (Instrumento ID ${id_instrumento}).`);
+                showToast('success', 'Calificación Guardada', `Registro #${nextId} almacenado con precisión exacta de 8 decimales.`);
+                navigateTo('dashboard');
+            });
+        }
+
+        /* ===================================================================
+           9. MÓDULO 4: CARGA MASIVA CSV CON VALIDACIÓN PREVIA
+           =================================================================== */
+        function renderCargaMasiva(container) {
+            const validCount = bulkRows.filter(r => r.errors.length === 0).length;
+            const errorCount = bulkRows.length - validCount;
+
+            container.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <!-- Zona de Carga y Botones de Prueba -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div>
+                                <h2 class="text-lg font-bold text-nuam-navy">Carga Masiva de Calificaciones (.CSV)</h2>
+                                <p class="text-xs text-slate-500">El sistema valida cada fila antes de guardar en la base de datos.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="downloadCSVTemplate()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                                    Descargar plantilla CSV
+                                </button>
+                                <button onclick="loadDemoBulkCSV()" class="px-3.5 py-2 rounded-xl bg-nuam-navy hover:bg-nuam-navyHover text-white text-xs font-semibold transition">
+                                    Cargar archivo de prueba (válidos y errores)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-nuam-coral rounded-2xl p-8 text-center transition cursor-pointer bg-slate-50/60">
+                            <input type="file" id="csv-file-input" accept=".csv,text/csv" class="hidden">
+                            <div class="w-12 h-12 rounded-2xl bg-nuam-coral/10 text-nuam-coral flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                            </div>
+                            <p class="text-sm font-semibold text-nuam-navy">Arrastra y suelta tu archivo CSV aquí, o haz clic para seleccionar</p>
+                            <p class="text-xs text-slate-500 mt-1">Columnas requeridas: <code class="font-mono bg-slate-200/70 px-1.5 py-0.5 rounded">codigo_instrumento,corredora,fecha,monto,factor,observacion</code></p>
+                        </div>
+                    </div>
+
+                    <!-- Previsualización y Validación Fila por Fila -->
+                    ${bulkRows.length > 0 ? `
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-bold text-nuam-navy">Pre-validación (${bulkRows.length} filas)</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${validCount} Válidas</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold">${errorCount} Con Errores</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="bulkRows = []; renderCargaMasiva(document.getElementById('main-content'));" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                                        Limpiar
+                                    </button>
+                                    <button onclick="importValidBulkRows()" ${validCount === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-semibold transition shadow-sm">
+                                        Importar ${validCount} Válidos
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                                            <th class="py-3 px-3">Fila</th>
+                                            <th class="py-3 px-3">Estado</th>
+                                            <th class="py-3 px-3">Instrumento</th>
+                                            <th class="py-3 px-3">Corredora</th>
+                                            <th class="py-3 px-3">Fecha</th>
+                                            <th class="py-3 px-3">Monto</th>
+                                            <th class="py-3 px-3">Factor</th>
+                                            <th class="py-3 px-3">Diagnóstico / Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${bulkRows.map((row, idx) => {
+                                            const ok = row.errors.length === 0;
+                                            return `
+                                                <tr class="${ok ? 'bg-emerald-50/30' : 'bg-red-50/40'}">
+                                                    <td class="py-3 px-3 font-mono text-slate-500">#${idx + 1}</td>
+                                                    <td class="py-3 px-3">
+                                                        <span class="px-2 py-0.5 rounded-full font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                                            ${ok ? 'Válida' : 'Error'}
+                                                        </span>
+                                                    </td>
+                                                    <td class="py-3 px-3 font-mono font-semibold">${SecurityGuard.escapeHTML(row.codigo)}</td>
+                                                    <td class="py-3 px-3">${SecurityGuard.escapeHTML(row.corredora || 'Bolsa - sistema central')}</td>
+                                                    <td class="py-3 px-3 font-mono">${SecurityGuard.escapeHTML(row.fecha)}</td>
+                                                    <td class="py-3 px-3 font-mono">${SecurityGuard.escapeHTML(row.monto)}</td>
+                                                    <td class="py-3 px-3 font-mono">${SecurityGuard.escapeHTML(row.factor)}</td>
+                                                    <td class="py-3 px-3">
+                                                        ${ok
+                                                            ? '<span class="text-emerald-700 font-medium">Lista para importar</span>'
+                                                            : `<div class="text-red-700 space-y-0.5">${row.errors.map(e => `<div>• ${SecurityGuard.escapeHTML(e)}</div>`).join('')}</div>
+                                                               <button onclick="fixBulkRowModal(${idx})" class="mt-1.5 text-[11px] font-bold text-nuam-navy underline hover:text-nuam-coral">Corregir fila</button>`
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('csv-file-input');
+
+            dropZone.addEventListener('click', () => fileInput.click());
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-nuam-coral', 'bg-orange-50/40');
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('border-nuam-coral', 'bg-orange-50/40');
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-nuam-coral', 'bg-orange-50/40');
+                if (e.dataTransfer.files.length) handleCSVFile(e.dataTransfer.files[0]);
+            });
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) handleCSVFile(e.target.files[0]);
+            });
+        }
+
+        function handleCSVFile(file) {
+            if (!file.name.toLowerCase().endsWith('.csv')) {
+                showToast('error', 'Formato Inválido', 'Solo se permiten archivos con extensión .csv');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => parseAndValidateCSV(e.target.result);
+            reader.readAsText(file);
+        }
+
+        function validateSingleBulkRow(row) {
+            const errors = [];
+            // Seguridad SQLi / XSS
+            const allText = `${row.codigo} ${row.corredora} ${row.fecha} ${row.monto} ${row.factor} ${row.observacion}`;
+            if (SecurityGuard.detectThreat(allText)) {
+                errors.push('Patrón sospechoso SQLi/XSS bloqueado');
+                addSecurityLog('CRITICAL', `Carga Masiva bloqueó fila con patrón malicioso: "${allText.slice(0, 45)}"`);
+            }
+
+            // Instrumento
+            const inst = db.instrumentos.find(i => i.codigo.toUpperCase() === String(row.codigo || '').trim().toUpperCase());
+            if (!inst) errors.push(`Código de instrumento "${row.codigo}" no existe`);
+
+            // Corredora
+            let id_corredora = null;
+            if (currentUser.forceBolsaOrigin) {
+                id_corredora = null;
+            } else if (currentUser.corredoraId) {
+                id_corredora = currentUser.corredoraId;
+            } else if (row.corredora && row.corredora.trim() !== '') {
+                const co = db.corredoras.find(c =>
+                    c.nombre.toLowerCase() === row.corredora.trim().toLowerCase() ||
+                    String(c.id_corredora) === row.corredora.trim()
+                );
+                if (!co) errors.push(`Corredora "${row.corredora}" no registrada`);
+                else id_corredora = co.id_corredora;
+            }
+
+            // Fecha YYYY-MM-DD
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.fecha || '').trim())) {
+                errors.push('Fecha inválida (use YYYY-MM-DD)');
+            }
+
+            // Monto >= 0
+            const m2 = ExactMath.toScaledBigInt(row.monto, 2);
+            if (m2 === null || m2 < 0n) errors.push('Monto debe ser numérico >= 0');
+
+            // Factor 0..1
+            const f8 = ExactMath.toScaledBigInt(row.factor, 8);
+            if (f8 === null || f8 < 0n || f8 > 100000000n) errors.push('Factor debe estar entre 0 y 1');
+
+            return {
+                ...row,
+                id_instrumento: inst ? inst.id_instrumento : null,
+                id_corredora,
+                montoNorm: m2 !== null ? ExactMath.formatStandard(m2, 2) : row.monto,
+                factorNorm: f8 !== null ? ExactMath.formatStandard(f8, 8) : row.factor,
+                errors
+            };
+        }
+
+        function parseAndValidateCSV(csvText) {
+            const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length < 2) {
+                showToast('warning', 'Archivo Vacío', 'El CSV debe incluir encabezados y al menos una fila de datos.');
+                return;
+            }
+            bulkRows = [];
+            for (let i = 1; i < lines.length; i++) {
+                const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+                const rawRow = {
+                    codigo: cols[0] || '',
+                    corredora: cols[1] || '',
+                    fecha: cols[2] || '',
+                    monto: cols[3] || '',
+                    factor: cols[4] || '',
+                    observacion: cols[5] || ''
+                };
+                bulkRows.push(validateSingleBulkRow(rawRow));
+            }
+            const errCount = bulkRows.filter(r => r.errors.length > 0).length;
+            if (errCount > 0) {
+                showToast('warning', 'Validación Completada con Observaciones', `Se detectaron ${errCount} filas con errores. Puedes corregirlas o importar solo las válidas.`);
+            } else {
+                showToast('success', 'Archivo Válido', `Todas las ${bulkRows.length} filas pasaron la validación.`);
+            }
+            renderCargaMasiva(document.getElementById('main-content'));
+        }
+
+        function downloadCSVTemplate() {
+            const csv = [
+                'codigo_instrumento,corredora,fecha,monto,factor,observacion',
+                'ENERGIA-A,,2026-05-01,1250000.00,0.61250000,Carga central Bolsa',
+                'HORIZONTE-A,Cordillera Corredores Demo,2026-05-02,850000.50,0.45000000,Ajuste corredora'
+            ].join('\n');
+            downloadFile('plantilla_carga_nuam.csv', csv, 'text/csv;charset=utf-8;');
+            showToast('success', 'Plantilla Descargada', 'Se descargó plantilla_carga_nuam.csv');
+        }
+
+        function loadDemoBulkCSV() {
+            const demoCSV = [
+                'codigo_instrumento,corredora,fecha,monto,factor,observacion',
+                'ENERGIA-A,,2026-05-10,1800000.00,0.62500000,Carga masiva válida Bolsa',
+                'HORIZONTE-A,Maule Inversiones Demo,2026-05-11,950000.25,0.48751234,Carga masiva válida Maule',
+                'INEXISTENTE-X,,2026-05-12,500000.00,0.50000000,Instrumento no registrado',
+                'ENERGIA-A,Cordillera Corredores Demo,15-05-2026,-2000,1.45000000,Fecha y factor fuera de rango',
+                "ENERGIA-A,,2026-05-15,100000.00,0.50000000,' OR 1=1 -- intento inyeccion"
+            ].join('\n');
+            parseAndValidateCSV(demoCSV);
+        }
+
+        function fixBulkRowModal(idx) {
+            const r = bulkRows[idx];
+            openModal(`
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-nuam-navy mb-4">Corregir Fila #${idx + 1}</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Código Instrumento</label>
+                            <input id="fix-codigo" value="${SecurityGuard.escapeHTML(r.codigo)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha (YYYY-MM-DD)</label>
+                                <input id="fix-fecha" value="${SecurityGuard.escapeHTML(r.fecha)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Monto (>= 0)</label>
+                                <input id="fix-monto" value="${SecurityGuard.escapeHTML(r.monto)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Factor (0 a 1)</label>
+                                <input id="fix-factor" value="${SecurityGuard.escapeHTML(r.factor)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Observación</label>
+                                <input id="fix-obs" value="${SecurityGuard.escapeHTML(r.observacion)}" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 flex justify-end gap-2">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                        <button onclick="applyBulkRowFix(${idx})" class="px-4 py-2 rounded-xl bg-nuam-coral text-white text-xs font-semibold">Re-validar Fila</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function applyBulkRowFix(idx) {
+            bulkRows[idx] = validateSingleBulkRow({
+                ...bulkRows[idx],
+                codigo: document.getElementById('fix-codigo').value.trim(),
+                fecha: document.getElementById('fix-fecha').value.trim(),
+                monto: document.getElementById('fix-monto').value.trim(),
+                factor: document.getElementById('fix-factor').value.trim(),
+                observacion: document.getElementById('fix-obs').value.trim()
+            });
+            closeModal();
+            renderCargaMasiva(document.getElementById('main-content'));
+        }
+
+        function importValidBulkRows() {
+            if (!SecurityGuard.checkRateLimit('Importación Masiva')) return;
+            const valid = bulkRows.filter(r => r.errors.length === 0);
+            if (!valid.length) return;
+
+            let nextId = db.calificaciones.length ? Math.max(...db.calificaciones.map(c => c.id_calificacion)) + 1 : 1;
+            valid.forEach(r => {
+                db.calificaciones.push({
+                    id_calificacion: nextId++,
+                    id_instrumento: r.id_instrumento,
+                    id_corredora: r.id_corredora,
+                    fecha: r.fecha,
+                    monto: r.montoNorm,
+                    factor: r.factorNorm,
+                    observacion: r.observacion || 'Carga masiva CSV'
+                });
+            });
+            saveDB();
+            addSecurityLog('SUCCESS', `Carga masiva importó ${valid.length} registros válidos a calificaciones.`);
+            bulkRows = [];
+            showToast('success', 'Importación Completada', `Se guardaron ${valid.length} calificaciones en la base de datos.`);
+            navigateTo('dashboard');
+        }
+
+        /* ===================================================================
+           10. MÓDULO 5: CATÁLOGOS NORMALIZADOS Y ESQUEMA SQL
+           =================================================================== */
+        let activeCatalogTab = 'emisores';
+
+        function renderCatalogos(container) {
+            const canEdit = currentUser.canEditCatalogs;
+
+            container.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <!-- Pestañas -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm gap-1">
+                            ${['emisores', 'instrumentos', 'corredoras', 'esquema'].map(tab => {
+                                const labels = { emisores: 'Emisores', instrumentos: 'Instrumentos', corredoras: 'Corredoras', esquema: 'Modelo Relacional SQL' };
+                                const active = activeCatalogTab === tab;
+                                return `
+                                    <button onclick="activeCatalogTab='${tab}'; renderCatalogos(document.getElementById('main-content'));"
+                                        class="px-4 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-nuam-navy text-white shadow' : 'text-slate-600 hover:bg-slate-100'}">
+                                        ${labels[tab]}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${!canEdit ? '<span class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">Modo Solo Lectura (Rol Bolsa)</span>' : ''}
+                    </div>
+
+                    <div id="catalog-tab-body"></div>
+                </div>
+            `;
+
+            const body = document.getElementById('catalog-tab-body');
+
+            if (activeCatalogTab === 'emisores') {
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="${canEdit ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-200 font-bold text-sm text-nuam-navy">Tabla: emisores (${db.emisores.length})</div>
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
+                                    <tr><th class="py-3 px-4">ID (PK)</th><th class="py-3 px-4">Nombre</th><th class="py-3 px-4">Sector</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${db.emisores.map(e => `
+                                        <tr><td class="py-3 px-4 font-mono text-xs">#${e.id_emisor}</td><td class="py-3 px-4 font-semibold text-nuam-navy">${SecurityGuard.escapeHTML(e.nombre)}</td><td class="py-3 px-4 text-slate-600">${SecurityGuard.escapeHTML(e.sector)}</td></tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        ${canEdit ? `
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm h-fit">
+                                <h3 class="text-sm font-bold text-nuam-navy mb-4">Agregar Emisor</h3>
+                                <form id="form-emisor" class="space-y-3">
+                                    <input id="em-nombre" required placeholder="Nombre del Emisor" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <input id="em-sector" required placeholder="Sector (Ej: Energia, Finanzas)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-nuam-coral text-white text-xs font-semibold hover:bg-nuam-coralDark transition">Guardar Emisor</button>
+                                </form>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                if (canEdit) {
+                    document.getElementById('form-emisor').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (!SecurityGuard.checkRateLimit('Crear Emisor')) return;
+                        const nombre = document.getElementById('em-nombre').value.trim();
+                        const sector = document.getElementById('em-sector').value.trim();
+                        if (!SecurityGuard.validateInputs({ nombre, sector }, 'Catálogo Emisores')) return;
+                        const nextId = db.emisores.length ? Math.max(...db.emisores.map(x => x.id_emisor)) + 1 : 1;
+                        db.emisores.push({ id_emisor: nextId, nombre, sector });
+                        saveDB();
+                        showToast('success', 'Emisor Agregado', `Emisor "${nombre}" registrado.`);
+                        renderCatalogos(container);
+                    });
+                }
+            } else if (activeCatalogTab === 'instrumentos') {
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="${canEdit ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-200 font-bold text-sm text-nuam-navy">Tabla: instrumentos (${db.instrumentos.length})</div>
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
+                                    <tr><th class="py-3 px-4">ID</th><th class="py-3 px-4">Código (UNIQUE)</th><th class="py-3 px-4">Tipo</th><th class="py-3 px-4">Emisor (FK)</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${db.instrumentos.map(i => {
+                                        const em = db.emisores.find(e => e.id_emisor === i.id_emisor);
+                                        return `<tr><td class="py-3 px-4 font-mono text-xs">#${i.id_instrumento}</td><td class="py-3 px-4 font-mono font-bold text-nuam-coral">${SecurityGuard.escapeHTML(i.codigo)}</td><td class="py-3 px-4">${SecurityGuard.escapeHTML(i.tipo)}</td><td class="py-3 px-4 text-slate-600">${SecurityGuard.escapeHTML(em ? em.nombre : '')}</td></tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        ${canEdit ? `
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm h-fit">
+                                <h3 class="text-sm font-bold text-nuam-navy mb-4">Agregar Instrumento</h3>
+                                <form id="form-instrumento" class="space-y-3">
+                                    <select id="inst-emisor" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        ${db.emisores.map(e => `<option value="${e.id_emisor}">${SecurityGuard.escapeHTML(e.nombre)}</option>`).join('')}
+                                    </select>
+                                    <input id="inst-codigo" required placeholder="Código UNIQUE (Ej: BANCO-A)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono uppercase">
+                                    <input id="inst-tipo" required placeholder="Tipo (Ej: Accion, Bono)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-nuam-coral text-white text-xs font-semibold hover:bg-nuam-coralDark transition">Guardar Instrumento</button>
+                                </form>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                if (canEdit) {
+                    document.getElementById('form-instrumento').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (!SecurityGuard.checkRateLimit('Crear Instrumento')) return;
+                        const id_emisor = parseInt(document.getElementById('inst-emisor').value, 10);
+                        const codigo = document.getElementById('inst-codigo').value.trim().toUpperCase();
+                        const tipo = document.getElementById('inst-tipo').value.trim();
+                        if (!SecurityGuard.validateInputs({ codigo, tipo }, 'Catálogo Instrumentos')) return;
+                        if (db.instrumentos.some(i => i.codigo.toUpperCase() === codigo)) {
+                            showToast('error', 'Restricción UNIQUE Violada', `El código "${codigo}" ya existe en la tabla instrumentos.`);
+                            return;
+                        }
+                        const nextId = db.instrumentos.length ? Math.max(...db.instrumentos.map(x => x.id_instrumento)) + 1 : 1;
+                        db.instrumentos.push({ id_instrumento: nextId, id_emisor, codigo, tipo });
+                        saveDB();
+                        showToast('success', 'Instrumento Agregado', `Instrumento "${codigo}" registrado.`);
+                        renderCatalogos(container);
+                    });
+                }
+            } else if (activeCatalogTab === 'corredoras') {
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="${canEdit ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-200 font-bold text-sm text-nuam-navy">Tabla: corredoras (${db.corredoras.length})</div>
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
+                                    <tr><th class="py-3 px-4">ID (PK)</th><th class="py-3 px-4">Nombre</th><th class="py-3 px-4">Ciudad</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${db.corredoras.map(c => `
+                                        <tr><td class="py-3 px-4 font-mono text-xs">#${c.id_corredora}</td><td class="py-3 px-4 font-semibold text-nuam-navy">${SecurityGuard.escapeHTML(c.nombre)}</td><td class="py-3 px-4 text-slate-600">${SecurityGuard.escapeHTML(c.ciudad)}</td></tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        ${canEdit ? `
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm h-fit">
+                                <h3 class="text-sm font-bold text-nuam-navy mb-4">Agregar Corredora</h3>
+                                <form id="form-corredora" class="space-y-3">
+                                    <input id="co-nombre" required placeholder="Nombre Corredora" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <input id="co-ciudad" required placeholder="Ciudad (Ej: Santiago, Lima, Bogotá)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-nuam-coral text-white text-xs font-semibold hover:bg-nuam-coralDark transition">Guardar Corredora</button>
+                                </form>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                if (canEdit) {
+                    document.getElementById('form-corredora').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (!SecurityGuard.checkRateLimit('Crear Corredora')) return;
+                        const nombre = document.getElementById('co-nombre').value.trim();
+                        const ciudad = document.getElementById('co-ciudad').value.trim();
+                        if (!SecurityGuard.validateInputs({ nombre, ciudad }, 'Catálogo Corredoras')) return;
+                        const nextId = db.corredoras.length ? Math.max(...db.corredoras.map(x => x.id_corredora)) + 1 : 1;
+                        db.corredoras.push({ id_corredora: nextId, nombre, ciudad });
+                        saveDB();
+                        showToast('success', 'Corredora Agregada', `Corredora "${nombre}" registrada.`);
+                        renderCatalogos(container);
+                    });
+                }
+            } else {
+                // Modelo Relacional SQL
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h4 class="font-mono font-bold text-nuam-navy text-sm mb-2">1. corredoras</h4>
+                            <ul class="text-xs font-mono space-y-1 text-slate-600">
+                                <li><span class="text-nuam-coral font-bold">PK</span> id_corredora SERIAL</li>
+                                <li>nombre VARCHAR(100) NOT NULL</li>
+                                <li>ciudad VARCHAR(50)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h4 class="font-mono font-bold text-nuam-navy text-sm mb-2">2. emisores</h4>
+                            <ul class="text-xs font-mono space-y-1 text-slate-600">
+                                <li><span class="text-nuam-coral font-bold">PK</span> id_emisor SERIAL</li>
+                                <li>nombre VARCHAR(100) NOT NULL</li>
+                                <li>sector VARCHAR(50)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h4 class="font-mono font-bold text-nuam-navy text-sm mb-2">3. instrumentos</h4>
+                            <ul class="text-xs font-mono space-y-1 text-slate-600">
+                                <li><span class="text-nuam-coral font-bold">PK</span> id_instrumento SERIAL</li>
+                                <li><span class="text-blue-600 font-bold">FK</span> id_emisor -> emisores(id_emisor)</li>
+                                <li>codigo VARCHAR(20) NOT NULL <span class="text-emerald-600 font-bold">UNIQUE</span></li>
+                                <li>tipo VARCHAR(30) NOT NULL</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <h4 class="font-mono font-bold text-nuam-navy text-sm mb-2">4. calificaciones</h4>
+                            <ul class="text-xs font-mono space-y-1 text-slate-600">
+                                <li><span class="text-nuam-coral font-bold">PK</span> id_calificacion SERIAL</li>
+                                <li><span class="text-blue-600 font-bold">FK</span> id_instrumento -> instrumentos(id_instrumento)</li>
+                                <li><span class="text-blue-600 font-bold">FK</span> id_corredora -> corredoras (NULL = Bolsa)</li>
+                                <li>fecha DATE NOT NULL <span class="text-amber-600">[INDEX]</span></li>
+                                <li>monto NUMERIC(14,2) <span class="text-emerald-600">CHECK (monto >= 0)</span></li>
+                                <li>factor NUMERIC(10,8) <span class="text-emerald-600">CHECK (0..1)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* ===================================================================
+           11. MÓDULO 6: MONITOR DE SEGURIDAD (ADMIN)
+           =================================================================== */
+        function renderSeguridad(container) {
+            container.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Consultas SQL</p>
+                            <p class="text-sm font-bold text-emerald-600 mt-1">Parametrizadas</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Prevención SQLi activa</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Rate Limiting</p>
+                            <p class="text-sm font-bold text-emerald-600 mt-1">5 req / 10 seg</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Protección anti-saturación</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Credenciales</p>
+                            <p class="text-sm font-bold text-emerald-600 mt-1">Variables .env + Hash</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Sin claves en código fuente</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Prueba en Vivo</p>
+                            <button onclick="simulateAttackTest()" class="mt-2 py-1.5 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+                                Simular Ataque SQLi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-nuam-navy">Bitácora de Eventos de Seguridad</h3>
+                                <p class="text-xs text-slate-500">Registro en tiempo real de accesos, bloqueos SQLi/XSS y límites de tasa.</p>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">${securityLogs.length} eventos</span>
+                        </div>
+                        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 border-b text-slate-500 uppercase sticky top-0">
+                                    <tr>
+                                        <th class="py-3 px-4">Hora</th>
+                                        <th class="py-3 px-4">Nivel</th>
+                                        <th class="py-3 px-4">Usuario</th>
+                                        <th class="py-3 px-4">Detalle</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${securityLogs.map(log => {
+                                        const badge = {
+                                            CRITICAL: 'bg-red-100 text-red-800',
+                                            WARNING: 'bg-amber-100 text-amber-800',
+                                            SUCCESS: 'bg-emerald-100 text-emerald-800',
+                                            INFO: 'bg-blue-100 text-blue-800'
+                                        }[log.type] || 'bg-slate-100 text-slate-700';
+                                        const time = new Date(log.timestamp).toLocaleTimeString('es-CL');
+                                        return `
+                                            <tr>
+                                                <td class="py-3 px-4 font-mono text-slate-500">${time}</td>
+                                                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full font-bold ${badge}">${log.type}</span></td>
+                                                <td class="py-3 px-4 font-medium text-nuam-navy">${SecurityGuard.escapeHTML(log.user)}</td>
+                                                <td class="py-3 px-4 text-slate-700">${SecurityGuard.escapeHTML(log.detail)}</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function simulateAttackTest() {
+            SecurityGuard.validateInputs({ query: "' OR 1=1; DROP TABLE calificaciones --" }, 'Prueba de Seguridad');
+            renderSeguridad(document.getElementById('main-content'));
+        }
+
+        /* ===================================================================
+           12. UTILIDADES GENERALES (MODALES, RESTAURAR DEMO, DESCARGA)
+           =================================================================== */
+        function openModal(html) {
+            const overlay = document.getElementById('modal-overlay');
+            document.getElementById('modal-content').innerHTML = html;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        function confirmRestoreDemo() {
+            openModal(`
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-nuam-navy">Restaurar Datos de Demostración</h3>
+                    <p class="text-sm text-slate-600 mt-2">
+                        Esta acción restablecerá las 4 tablas (<strong>corredoras, emisores, instrumentos, calificaciones</strong>) a los valores exactos del script SQL inicial.
+                    </p>
+                    <div class="mt-6 flex justify-end gap-3">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Cancelar</button>
+                        <button onclick="executeRestoreDemo()" class="px-4 py-2 rounded-xl bg-nuam-coral text-white text-sm font-semibold hover:bg-nuam-coralDark">Sí, Restaurar</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function executeRestoreDemo() {
+            db = getInitialDemoData();
+            saveDB(db);
+            bulkRows = [];
+            closeModal();
+            addSecurityLog('INFO', 'Base de datos restaurada a los datos de demostración iniciales.');
+            showToast('success', 'Datos Restaurados', 'Se recargaron los registros iniciales del esquema SQL.');
+            navigateTo(currentView);
+        }
+
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

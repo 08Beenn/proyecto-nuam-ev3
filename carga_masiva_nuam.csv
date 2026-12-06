@@ -1,0 +1,6 @@
+id_instrumento,id_corredora,fecha,monto,factor,observacion
+1,,2026-05-01,1500000.00,0.62500000,Calificacion oficial Bolsa mayo 2026
+1,1,2026-05-01,1500000.00,0.61000000,Ajuste tributario corredora Cordillera
+2,2,2026-05-02,2750000.50,0.71234567,Registro cuota de fondo con 8 decimales
+2,,2026-05-03,3100000.00,0.50000000,Actualizacion semestral Bolsa central
+1,2,2026-05-04,-50000.00,1.25000000,Fila con error intencional para probar validacion
